@@ -1,0 +1,7 @@
+# IDE and OS files
+.DS_Store
+*.pyc
+__pycache__/
+
+# Virtual Environment
+/app/server/venv/

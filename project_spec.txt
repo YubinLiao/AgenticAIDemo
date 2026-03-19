@@ -1,0 +1,82 @@
+Context
+Every morning, our team manually reviews odds data across sportsbooks to catch problems and
+spot opportunities: Which lines look stale? Are any books pricing a game way off-market? Where
+are the best values tonight? This takes 30–45 minutes of manual work and requires someone who
+knows what they're looking at.
+We want to automate and improve this workflow.
+
+Goal
+Build an AI-powered odds agent that ingests our sample odds data and does three things:
+• Detect — Flag anomalies in the data (stale lines, outlier prices, potential errors)
+• Analyze — Identify the best available odds, calculate vig, and surface value opportunities
+• Brief — Generate a clear, accurate daily market briefing that a human analyst could review
+and act on
+We should be able to open a URL (localhost:3001), trigger the agent, read the generated briefing, and then ask
+follow-up questions in a chat interface (e.g. "Why did you flag the Knicks game?" or "Which
+books should I avoid tonight?").
+
+Deliverables
+1. source code
+2. README with setup instructions and architecture decisions
+3. Development log (see below — this matters as much as the code)
+4. readme.md document project structure, command to start application
+
+Data
+a sample JSON dataset under /data folder: 10 NBA games × 8 sportsbooks = 80 odds
+records. The data includes spreads, moneylines, and totals in American odds format. We've
+intentionally seeded a few anomalies for your agent to find:
+• 2–3 stale lines (last_updated significantly older than others)
+• 1–2 outlier prices (odds that are way off-market compared to consensus)
+• At least 1 potential arbitrage opportunity across books
+You may extend the dataset or connect a live API (e.g. The Odds API), but the provided data is
+sufficient.
+
+
+
+Requirements:
+1. The AI Agent
+Your agent should:
+• Use function calling / tool use to query and analyze the odds data (not just dump
+everything into the LLM's context window)
+• Perform real calculations — implied probability, vig, best available line — and show its math
+• Generate a structured daily briefing with: market overview, flagged anomalies, top value
+opportunities, and sportsbook quality rankings
+• Support follow-up conversation — a user should be able to ask questions about the
+briefing and get grounded, accurate answers
+• Know what it doesn't know — if data is missing or a question is outside scope, say so instead
+of guessing
+
+2. The Interface
+Keep the UI simple. We're evaluating your AI work, not your CSS:
+• A way to trigger the agent and display the generated briefing
+• A chat interface for follow-up questions about the briefing
+• Some indication of the agent's reasoning (tool calls made, data sources used)
+A clean single-page app is fine. A terminal CLI that does the same thing is also fine. We care
+about the intelligence, not the chrome.
+
+The Development Log
+Include a DEVLOG.md. This is not optional — we weigh it as heavily as the code
+itself. We want to see:
+• How you used AI tools during development (Claude, Copilot, ChatGPT, etc.). What did you
+delegate to AI? What did you write yourself? What did AI get wrong that you had to fix?
+• Your prompt iterations — how did your agent's system prompt evolve? What did you try
+that didn't work?
+• Key decisions — why this LLM, why these tools, why this architecture?
+• What you'd improve with more time — be specific
+
+
+
+Odds Math You'll Need
+Your agent needs to do real math, not hand-wave. Here are the key formulas:
+• American → Implied Probability: Negative odds: |odds|/(|odds|+100). Positive:
+100/(odds+100). Example: -150 → 60%, +200 → 33.3%
+• Vig/Margin: Sum the implied probabilities of both sides. Subtract 1. Example: -110/-110 →
+52.38% + 52.38% = 104.76% → 4.76% vig
+• No-vig fair odds: Normalize implied probabilities to sum to 100%
+• Best line: Across books, which offers the highest payout (lowest implied probability) on each
+side?
+
+Bonus (Not Required)
+• Streaming responses — live typing in the chat interface instead of wait-then-render
+• Arbitrage detection — flag cross-book combinations that guarantee profit
+• Confidence scoring — how certain is the agent about each flag or recommendation?
