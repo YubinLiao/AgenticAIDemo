@@ -46,6 +46,9 @@ the backend apis have been completed, base on @project_spec.txt, and @app/server
 ### Prompt Iterations
 
 *No significant prompt engineering has occurred yet. This section will be updated as the agent's system prompts and tool-use prompts are developed.*
+### local deployment Screenshot 
+![API Screenshot](docs/apiscreen.png)
+![UI Screenshot](docs/UIscreen.png)
 
 ### Future Improvements
 
