@@ -1,4 +1,4 @@
-# NBA Daily Market Briefing - 2026-03-18
+# NBA Daily Market Briefing - 2026-03-27
 
 ## 🏀 Market Overview & Best Odds
 ### Los Angeles Lakers @ Boston Celtics
@@ -23,10 +23,10 @@
 - **Best Moneyline:** Utah Jazz -104 (Caesars) | Portland Trail Blazers -95 (Pinnacle)
 
 ## 🚨 Flagged Anomalies
-- ⏳ **Stale Line:** BetRivers for Dallas Mavericks@Phoenix Suns (Updated: 2026-03-19T11:30:00Z)
 - ⏳ **Stale Line:** Caesars for Atlanta Hawks@Charlotte Hornets (Updated: 2026-03-19T08:00:00Z)
-- 🚨 **Outlier Price:** BetMGM has Milwaukee Bucks ML at -195 (Consensus approx -138)
+- ⏳ **Stale Line:** BetRivers for Dallas Mavericks@Phoenix Suns (Updated: 2026-03-19T11:30:00Z)
 - ⏳ **Stale Line:** PointsBet for Los Angeles Lakers@Boston Celtics (Updated: 2026-03-19T09:15:00Z)
+- 🚨 **Outlier Price:** BetMGM has Milwaukee Bucks ML at -195 (Consensus approx -138)
 
 ## 💰 Top Value Opportunities
 - 💸 **Arbitrage Opportunity:** Los Angeles Lakers @ Boston Celtics (ML) - Home: PointsBet (-190), Away: DraftKings (196)

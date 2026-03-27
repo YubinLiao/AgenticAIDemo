@@ -40,7 +40,6 @@ This project is an AI-powered sports betting odds analysis tool designed to auto
    You can serve the frontend using any simple HTTP server (e.g., Python's built-in server):
    ```bash
    cd app/client
-   python -m http.server 3001
    ```
    Open `http://localhost:3001` in your browser.
 
@@ -62,6 +61,66 @@ The project uses a JSON dataset located at `data/sample_odds_data - Betstamp AI 
     - Outlier detection based on consensus deviation.
 - **Briefing Persistence:** Generated briefings are saved as Markdown files in `app/server/briefing/` with a timestamped filename and a `latest.md` symlink/copy for the chat context.
 - **LLM Grounding:** The chat interface uses strictly grounded prompts to ensure the AI agent only answers based on the generated briefing.
+
+## MCP Servers Setup
+
+This project uses two MCP servers to expose its analysis capabilities to the Gemini CLI.
+
+### 1. Local MCP Server (`odds-agent`)
+A standard MCP server that runs locally via the project's Python virtual environment.
+
+- **Purpose:** Direct access to the `get_odds_summary` function.
+- **Setup:**
+  Ensure the virtual environment is set up and dependencies are installed (see [Building and Running](#building-and-running)).
+- **Configuration (in `.gemini/settings.json`):**
+  ```json
+  "mcpServers": {
+    "odds-agent": {
+      "command": "/path/to/venv/bin/python",
+      "args": ["/path/to/app/server/odds_summary.py"]
+    }
+  }
+  ```
+
+### 2. FastAPI MCP Server (`fastapi-mcp`)
+A remote MCP server that runs as a separate FastAPI instance, providing a web-based interface for tools.
+
+- **Purpose:** Exposes analysis tools via a RESTful API (`/api/briefing`).
+- **How to Run:**
+  ```bash
+  cd app/server
+  source venv/bin/activate
+  python fastapimcp.py
+  ```
+  The server will start on `http://localhost:8001`.
+- **Configuration (in `.gemini/settings.json`):**
+  ```json
+  "mcpServers": {
+    "fastapi-mcp": {
+      "url": "http://localhost:8001/mcp"
+    }
+  }
+  ```
+
+## Agent Skills
+
+### NBA Odds Analysis Skill (`nba-odds-analysis`)
+A specialized skill for generating and analyzing NBA market briefings.
+
+- **Purpose:** Automates the fetching of market data and provides a grounded interactive Q&A session.
+- **How to Enable:**
+  Run the following command in your interactive Gemini CLI session to load the skill:
+  ```bash
+  /skills reload
+  ```
+- **How to Trigger:**
+  Use natural language commands such as:
+  - "Generate an NBA market briefing"
+  - "Give me an odds summary for today's games"
+  - "Analyze the NBA betting data for anomalies"
+- **Workflow:**
+  1. **Phase 1 (Analysis):** The agent calls the `odds-agent` MCP tool to retrieve the latest odds summary.
+  2. **Phase 2 (Q&A):** The agent enters a grounded Q&A mode, answering only from the summary's data to ensure mathematical accuracy and prevent hallucinations.
 
 ## TODOs / Roadmap
 - [ ] Implement a frontend in `app/client/` to display briefings and provide the chat interface (as specified in the project goal).

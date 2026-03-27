@@ -8,8 +8,8 @@ We want to automate and improve this workflow.
 Goal
 Build an AI-powered odds agent that ingests our sample odds data and does three things:
 • Detect — Flag anomalies in the data (stale lines, outlier prices, potential errors)
-• Analyze — Identify the best available odds, calculate vig, and surface value opportunities
-• Brief — Generate a clear, accurate daily market briefing that a human analyst could review
+• Analyze —  the best available odds, calculate vig, and surface value opportunities
+• Brief — Generate a clearIdentify, accurate daily market briefing that a human analyst could review
 and act on
 We should be able to open a URL (localhost:3001), trigger the agent, read the generated briefing, and then ask
 follow-up questions in a chat interface (e.g. "Why did you flag the Knicks game?" or "Which
@@ -35,7 +35,7 @@ sufficient.
 
 Requirements:
 1. The AI Agent
-Your agent should:
+The agent should:
 • Use function calling / tool use to query and analyze the odds data (not just dump
 everything into the LLM's context window)
 • Perform real calculations — implied probability, vig, best available line — and show its math
@@ -47,7 +47,7 @@ briefing and get grounded, accurate answers
 of guessing
 
 2. The Interface
-Keep the UI simple. We're evaluating your AI work, not your CSS:
+Keep the UI simple. 
 • A way to trigger the agent and display the generated briefing
 • A chat interface for follow-up questions about the briefing
 • Some indication of the agent's reasoning (tool calls made, data sources used)
@@ -55,8 +55,7 @@ A clean single-page app is fine. A terminal CLI that does the same thing is also
 about the intelligence, not the chrome.
 
 The Development Log
-Include a DEVLOG.md. This is not optional — we weigh it as heavily as the code
-itself. We want to see:
+Include a DEVLOG.md. This is not optional. We want to see:
 • How you used AI tools during development (Claude, Copilot, ChatGPT, etc.). What did you
 delegate to AI? What did you write yourself? What did AI get wrong that you had to fix?
 • Your prompt iterations — how did your agent's system prompt evolve? What did you try

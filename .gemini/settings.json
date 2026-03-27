@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "odds-agent": {
+      "command": "/Users/yl/gemini/odds_analysis/app/server/venv/bin/python",
+      "args": [
+        "/Users/yl/gemini/odds_analysis/app/server/odds_summary.py"
+      ]
+    },
+    "fastapi-mcp": {
+      "url": "http://localhost:8001/mcp"
+    }
+  },
+  "skills": {
+    "disabled": [
+      "nba-odds-analysis"
+    ]
+  }
+}

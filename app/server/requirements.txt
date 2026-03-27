@@ -3,3 +3,5 @@ uvicorn
 pydantic
 pandas
 python-dotenv
+fastmcp
+fastapi-mcp
